@@ -45,6 +45,7 @@ The status can be of the following types:
 1. success
 2. cancelled
 3. pending
+4. error (for cases where there is error in creation)
 
 for further queries please call: 7418423277
 
