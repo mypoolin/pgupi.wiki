@@ -37,8 +37,10 @@ The variables have to be passed using POST request to the url given above with t
 
 The merchants are required to submit a redirection url to report the completion of the order.
 
+The returning checksum is calculated by using **username|order_id|secret** and then creating a hash with sha512 algorithm.
+
 The use of the redirection url will be done with a GET request in the following manner:
-https://sampleredirectionurl.com?merchant_txn_id=<MERCHANT TXN ID>&order_id=<MYPOOLIN_ORDER_ID>&status=<status_of_transaction>&checksum=<checksum>
+https://sampleredirectionurl.com?merchant_name=<merchant_name>&merchant_txn_id=<MERCHANT TXN ID>&order_id=<MYPOOLIN_ORDER_ID>&status=<status_of_transaction>&returning_checksum=<returning_checksum>
 
 
 The status can be of the following types:
@@ -46,6 +48,7 @@ The status can be of the following types:
 2. cancelled
 3. pending
 4. error (for cases where there is error in creation)
+5. retried (for cases where same merchant_txn_id is passed)
 
 for further queries please call: 7418423277
 
