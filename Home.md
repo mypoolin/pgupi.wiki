@@ -49,6 +49,7 @@ The status can be of the following types:
 3. pending
 4. error (for cases where there is error in creation)
 5. retried (for cases where same merchant_txn_id is passed)
+6. declined
 
 for further queries please call: 7418423277
 
