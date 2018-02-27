@@ -52,6 +52,24 @@ The status can be of the following types:
 5. retried (for cases where same merchant_txn_id is passed)
 6. declined
 
-for further queries please call: 7418423277
+## Pseudocode For CheckSum Generation
+
+You can find below the steps to be followed for generating the checksum when making the POST request. 
+Also, a sample code is written below in Python to give you an idea. 
+
+1. Initialize an array and put in elements as 
+     arr = [username, merchant_txn_id, amount, secret]
+
+2. Concatenate elements in array with pipe(|)  
+     for (data in arr){  
+     checksum_str  += str(data) + '|'  
+     }
+    
+     checksum_str = checksum_str[:-1]
+
+3. Generate hash512  
+     return hashlib.sha512(checksum_str).hexdigest().upper()
+
+for further queries please call the developers on : +91-7418423277 / +91-9665910027 
 
 
