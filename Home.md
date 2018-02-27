@@ -1,43 +1,49 @@
-# Mypoolin UPI Payment Gateway
+# Mypoolin - WibmoPay Payment Gateway
 
-## url: https://pgupi.mypoolin.com/
-
+## url: https://pgupi.mypoolin.com/payment
 
 ***
+
+This is the documentation for integrating WibmoPay payment gateway on your website. 
+
+## Passing the parameters for opening the payment page
+
+The variables below have to be passed using POST request to the url given above with the following field names. The payment page will automatically open up as soon as you POST these on the above url. 
+
+* checksum (creation process is described below) 
+* merchant_name (your merchant username)
+* merchant_message (message that you want to be displayed on the page)
+* merchant_txn_id (your transaction id)
+* amount
+* mobile (mobile number of the user)
+
+**Please note again that these parameters have to be sent in a POST request**
+
 
 ## Checksum creation and usage
 
 Checksum is a field used to validate the parameters of the transaction.
 To create the checksum we will require the following fields:
 
-1. Username (username)
+1. Username (your merchant username)
 2. Merchant Transaction ID (merchant_txn_id)
 3. Amount to be requested (amount)
-4. Secret/API Key (secret)
+4. Secret/API Key (your merchant secret)
 
 We create a verifying string in the following manner:
 
+```
 username|merchant_txn_id|amount|secret
+```
 
 Here we are using | (pipe) as a separator. Now we will hash this verifying string with sha512 algorithm
 and pass it in the calls
-
-## Passing the variables
-
-The variables have to be passed using POST request to the url given above with the following field names.
-* checksum
-* merchant_name
-* merchant_message (message that you want to be displayed on the page)
-* merchant_txn_id
-* amount
-
-**Please note again that these transactions have to be a POST request**
 
 ## Redirection URL
 
 The merchants are required to submit a redirection url to report the completion of the order.
 
-The returning checksum is calculated by using **username|order_id|merchant_txn_id|status|secret** and then creating a hash with sha512 algorithm.
+The returning checksum is calculated by using ```username|order_id|merchant_txn_id|status|secret``` and then creating a hash with sha512 algorithm.
 
 The use of the redirection url will be done with a GET request in the following manner:
 
@@ -55,7 +61,7 @@ The status can be of the following types:
 ## Pseudocode For CheckSum Generation
 
 You can find below the steps to be followed for generating the checksum when making the POST request. 
-Also, a sample code is written below in Python to give you an idea. 
+Also, pseudo code is written below in Python to give you an idea. 
 
 1. Initialize an array and put in elements as 
      arr = [username, merchant_txn_id, amount, secret]
@@ -71,5 +77,6 @@ Also, a sample code is written below in Python to give you an idea.
      return hashlib.sha512(checksum_str).hexdigest().upper()
 
 for further queries please call the developers on : +91-7418423277 / +91-9665910027 
+
 
 
