@@ -1,7 +1,7 @@
 # Mypoolin - WibmoPay Payment Gateway
 
 ## Live Environment url: https://pgupi.mypoolin.com/payment
-## Test url: https://testpgupi.mypoolin.com/payment
+## Test Environment url: https://testpgupi.mypoolin.com/payment
 
 ***
 
@@ -22,7 +22,7 @@ The variables below have to be passed using form (in html) with POST action to t
 * paymentoptions (comma separated payment mode you want eg - upi,paytm,mobikwik,cards) - optional
 
 **Please note again that these parameters have to be sent in a POST request.**
- The optional parameters of payer_mobile and payer_email will help skip the first 2 pages of our payment flow where we ask for these details from the consumer.
+ The optional parameters of payer_mobile and payer_email will help skip the first 2 pages of our payment flow where we ask for these details from the consumer. 
 
  **Your Form will look like this**
   ~~~
@@ -62,7 +62,11 @@ and pass it in the calls
 
 ## Redirection URL
 
-The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - admin@mypoolin.com and we will configure it for you. 
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) NOTE: It is a must that you calculate the returning checksum and validate it against the returning checksum passed by WibmoPay Payment Gateway
+
+ 
+
+The merchants are required to submit a redirection url to report the completion of the order. You can pass your desired redirection url by going to the merchant dashboard at https://merchants.mypoolin.com in the "my account" section change the redirection url.
 
 The returning checksum is calculated by using ```username|order_id|merchant_txn_id|status|secret``` and then creating a hash with sha512 algorithm.
 
@@ -93,7 +97,7 @@ Also, pseudo code is written below to give you an idea.
      checksum_str  += str(data) + '|'  
      }
     
-     checksum_str = checksum_str[:-1]
+     checksum_str = checksum_str[:-1]  
 
 3. Generate hash512  
      return hashlib.sha512(checksum_str).hexdigest().upper()
@@ -137,3 +141,6 @@ for(var i = 0;i<arr.length;i++){
 checksum_str = checksum_str.substring(0, checksum_str.length - 1);  
 return crypto.createHash('sha512').update(String(checksum_str)).digest('hex').toUpperCase();  
 ```
+
+
+
