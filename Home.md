@@ -37,7 +37,7 @@ The variables below have to be passed using form (in html) with POST action to t
 		<input type="hidden" name="payer_mobile" value="9599771577">
 		<input type="hidden" name="payer_email" value="abcd@gmail.com">
 		<input type="hidden" name="payer_name" value="WibmoPay">
-<input type="hidden" name="callbackurl" value="https://merchant.com/callback">
+          <input type="hidden" name="callbackurl" value="https://merchant.com/callback">
    </form>
    ~~~
 
